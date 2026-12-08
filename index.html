@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Singapore Holiday</title>
+<style>
+  :root{
+    --bg:#f6f8f7; --card:#ffffff; --ink:#17302b; --muted:#5c706a; --line:#e3ebe8;
+    --teal:#0f8a7e; --teal-soft:#e3f4f1; --coral:#e8623d; --coral-soft:#fdeae4;
+    --gold:#caa24a;
+    --shadow:0 1px 2px rgba(20,48,42,.06),0 8px 24px rgba(20,48,42,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 72px}
+  .hero{
+    position:relative;margin:0 -18px 0;padding:52px 24px 42px;
+    background:linear-gradient(160deg,#0f8a7e 0%,#0c6f72 55%,#0a5566 100%);
+    color:#fff;overflow:hidden;text-align:center;
+  }
+  .hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;
+    background:radial-gradient(circle at center,rgba(255,255,255,.14),transparent 70%)}
+  .hero .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:12px}
+  .hero h1{margin:0;font-size:38px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  .hero .dates{margin-top:12px;font-size:16px;font-weight:500;opacity:.95}
+  .hero .sub{margin-top:4px;font-size:14px;opacity:.8}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-26px 0 20px;position:relative;z-index:2}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;box-shadow:var(--shadow)}
+  .fact .n{font-size:20px;font-weight:800;color:var(--teal);line-height:1}
+  .fact .l{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+  .status{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--muted);margin:0 0 20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#bcd;flex:0 0 auto}
+  .dot.live{background:#2bb673;box-shadow:0 0 0 3px rgba(43,182,115,.18)}
+  .dot.offline{background:var(--gold)}
+  .banner{background:var(--teal-soft);border:1px solid #cfe9e4;border-radius:14px;padding:13px 15px;margin-bottom:24px;font-size:13.5px;color:#0b5b52;display:flex;gap:10px;align-items:flex-start}
+  .banner b{color:#0a4a43}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+  .day-head{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .badge{flex:0 0 auto;width:58px;height:58px;border-radius:14px;background:var(--teal-soft);color:var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .badge .d{font-size:22px;font-weight:800}
+  .badge .m{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .badge.travel{background:var(--coral-soft);color:var(--coral)}
+  .badge.church{background:#f6efd9;color:#a07d20}
+  .day-head .meta{min-width:0}
+  .day-head .dow{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+  .day-head h2{margin:2px 0 0;font-size:18px;font-weight:750;letter-spacing:-.01em}
+  .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em}
+  .tag.sg{background:var(--teal-soft);color:#0b6a60}
+  .tag.kl{background:var(--coral-soft);color:#c24a27}
+  .day-body{padding:6px 18px 16px}
+  .item{padding:11px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .item .t{font-size:15px;font-weight:600}
+  .item .t .em{margin-right:7px}
+  .notes{margin:6px 0 0;padding:0;list-style:none}
+  .notes li{font-size:13px;color:var(--muted);padding-left:16px;position:relative;margin-top:4px}
+  .notes li::before{content:"";position:absolute;left:3px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .links{margin-top:9px;display:flex;flex-wrap:wrap;gap:7px}
+  .link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--teal);background:var(--teal-soft);padding:6px 11px;border-radius:999px;border:1px solid #cfe9e4;transition:background .15s}
+  .link:hover{background:#d4ede9}
+  .link svg{width:11px;height:11px;flex:0 0 auto}
+  .logi{display:flex;gap:9px;align-items:flex-start;background:#fff8f3;border:1px solid #f6ddcc;border-radius:12px;padding:10px 13px;margin:12px 18px 16px;font-size:13px;color:#9a4a26}
+  .logi b{color:#7d3a1c}
+  .stay{display:flex;gap:7px;align-items:center;padding:11px 18px;background:#fbfdfc;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .stay b{color:var(--ink)}
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:30px;line-height:1.7}
+  .foot .big{font-size:22px;margin-bottom:4px}
+  .foot a{color:var(--teal)}
+  .loading{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+  @media(max-width:480px){.hero h1{font-size:31px}.facts{gap:7px}.fact{padding:12px 6px}.fact .n{font-size:17px}.badge{width:52px;height:52px}}
+  @media print{body{background:#fff}.day,.fact,.banner{box-shadow:none}.status{display:none}.link{color:#0b6a60}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span class="kicker">Trip Itinerary</span>
+  <h1>Singapore Holiday</h1>
+  <div class="dates" id="hero-dates">28 Dec 2026 – 6 Jan 2027</div>
+  <div class="sub">with a Kuala Lumpur side trip</div>
+</div>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><div class="n" id="f-days">10</div><div class="l">Days</div></div>
+    <div class="fact"><div class="n">2</div><div class="l">Countries</div></div>
+    <div class="fact"><div class="n">Lavender</div><div class="l">Base Hotel</div></div>
+  </div>
+
+  <div class="status"><span class="dot" id="dot"></span><span id="status-txt">Loading latest itinerary…</span></div>
+
+  <div class="banner">
+    <span>🗓️</span>
+    <div>This is a <b>suggested plan</b> and can change. Tap any <b>coloured link</b> for tickets, maps or info. On <b>Sun 3 Jan</b> the group returns to Singapore for the <b>COOS church service</b>.</div>
+  </div>
+
+  <div id="days"><div class="loading">Loading…</div></div>
+
+  <div class="foot">
+    <div class="big">🌴 ✈️ 🦁</div>
+    Singapore Holiday itinerary · suggested plan, subject to change<br>
+    <span id="updated"></span>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   This page shows the itinerary LIVE from a Google Sheet.
+   Edit the sheet and the page updates automatically (within a
+   few minutes). If the sheet can't be reached, it falls back to
+   the saved copy below so the page always shows something.
+   ============================================================ */
+const SHEET_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/1NlkoOII9N-Y6gr2AxGt-8UdX2iBQhZPLQy0ui0M8j-s/gviz/tq?tqx=out:csv&sheet=Sheet1";
+const SHEET_EDIT_URL =
+  "https://docs.google.com/spreadsheets/d/1NlkoOII9N-Y6gr2AxGt-8UdX2iBQhZPLQy0ui0M8j-s/edit";
+
+/* ---- saved fallback copy (used only if the sheet is unreachable) ---- */
+const FALLBACK = [
+["2026-12-28","Singapore","Arrive in Singapore · Welcome Dinner","Arrive in Singapore","","","Aqueen Lavender",""],
+["2026-12-28","","","Welcome dinner","","","",""],
+["2026-12-29","Singapore","Marina Bay & Gardens by the Bay","Marina Bay & Merlion Park — open area to walk, plus shopping malls","Can be very warm (little shade) — malls are air-conditioned / For Marina Bay Sands SkyPark, tickets are needed","https://www.klook.com/en-SG/activity/10552-marina-bay-sands-skypark-observation-deck-admission-ticket-singapore/","Aqueen Lavender",""],
+["2026-12-29","","","Gardens by the Bay — Flower Dome + Cloud Forest (both air-conditioned)","Best mid-afternoon, then dinner","","",""],
+["2026-12-29","","","Christmas Wonderland — evening light shows","Cooler in the evening / All 3 spots are very near each other","","",""],
+["2026-12-30","Singapore","Sentosa Island","Sentosa — lots to do (beaches, attractions, cable car)","","https://www.sentosa.com.sg/","Aqueen Lavender",""],
+["2026-12-30","","","Singapore Oceanarium — like an underwater world","","https://www.singaporeoceanarium.com/en.html","",""],
+["2026-12-31","Singapore","Heritage Districts · New Year's Eve","Chinatown","","https://chinatownsg.com/shop/chinatown-point","Aqueen Lavender",""],
+["2026-12-31","","","Little India","","https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/little-india/","",""],
+["2026-12-31","","","Kampong Glam & Haji Lane","You can walk from Little India to Kampong Glam","https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/kampong-gelam/ https://www.google.com/maps/dir/Little+India/Kampong+Glam/","",""],
+["2026-12-31","","","New Year Countdown at Marina Bay","Expect very large crowds","","",""],
+["2027-01-01","Malaysia","Singapore → Kuala Lumpur","Travel to Kuala Lumpur — journey is about 5 hours (prices vary)","","https://www.sgmytaxi.com/kl/","Overnight in Kuala Lumpur","Leave by bus at 7:45 am to KL"],
+["2027-01-02","Malaysia","Kuala Lumpur Sightseeing","Petronas Twin Towers / Batu Caves","","","Overnight in Kuala Lumpur","Remember to plan transport time back to Singapore"],
+["2027-01-02","","","Merdeka Square · Central Market · Petaling Street","","","",""],
+["2027-01-03","Singapore","Back to Singapore · COOS Church · Mandai Wildlife","COOS church service","Morning English service: 8:30 am or 10:45 am","","Aqueen Lavender","Leave KL by bus at 12:05 am to reach COOS in time for service"],
+["2027-01-03","","","Mandai Wildlife Reserve — 5 parks in one place","","https://www.mandai.com/en.html","",""],
+["2027-01-03","","","Singapore Zoo","","https://www.mandai.com/en/singapore-zoo.html","",""],
+["2027-01-03","","","Bird Paradise","","https://www.mandai.com/en/bird-paradise.html","",""],
+["2027-01-03","","","Night Safari","","https://www.mandai.com/en/night-safari.html","",""],
+["2027-01-03","","","River Wonders","","https://www.mandai.com/en/river-wonders.html","",""],
+["2027-01-03","","","Rainforest Wild Adventure","","https://www.mandai.com/en/rainforest-wild-adventure.html","",""],
+["2027-01-04","Singapore","Free Day","Open day — plans to be decided","","","Aqueen Lavender",""],
+["2027-01-05","Singapore","Botanic Gardens & Orchard Road","Singapore Botanic Gardens — free to walk and explore","","","Aqueen Lavender",""],
+["2027-01-05","","","Orchard Road — shopping and food","","","",""],
+["2027-01-06","Singapore","Jewel Changi · Fly Home","Jewel Changi Airport — shopping & the indoor waterfall","","","Departure day",""],
+["2027-01-06","","","Home sweet home — flight home","","","",""]
+];
+const HEADER = ["Date","Country","Day Title","Activity","Notes","Link","Stay","Transport"];
+
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+/* ---- CSV parsing ---- */
+function parseCSV(text){
+  const rows=[]; let row=[], field="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else q=false; }
+      else field+=c;
+    }else{
+      if(c==='"') q=true;
+      else if(c===',') { row.push(field); field=""; }
+      else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=""; }
+      else if(c==='\r'){}
+      else field+=c;
+    }
+  }
+  if(field.length||row.length){ row.push(field); rows.push(row); }
+  return rows;
+}
+
+/* ---- rows -> grouped days ---- */
+function toDays(rows){
+  if(!rows.length) return [];
+  let header = rows[0].map(h=>String(h).trim());
+  let start = 1;
+  // if first row isn't the header (e.g. fallback array without header), assume fixed columns
+  if(header.indexOf("Date")===-1){ header = HEADER; start = 0; }
+  const ix = n => header.indexOf(n);
+  const iDate=ix("Date"),iCty=ix("Country"),iTit=ix("Day Title"),iAct=ix("Activity"),iNote=ix("Notes"),iLink=ix("Link"),iStay=ix("Stay"),iTr=ix("Transport");
+  const map=new Map(), order=[];
+  for(let r=start;r<rows.length;r++){
+    const row=rows[r]||[];
+    if(!row.join("").trim()) continue;
+    const date=String(row[iDate]||"").trim();
+    if(!date) continue;
+    if(!map.has(date)){ map.set(date,{date,country:"",title:"",stay:"",transport:"",items:[]}); order.push(date); }
+    const d=map.get(date);
+    if(!d.country && row[iCty]) d.country=String(row[iCty]).trim();
+    if(!d.title && row[iTit]) d.title=String(row[iTit]).trim();
+    if(!d.stay && row[iStay]) d.stay=String(row[iStay]).trim();
+    if(!d.transport && row[iTr]) d.transport=String(row[iTr]).trim();
+    const act=String(row[iAct]||"").trim();
+    if(act){
+      const notes=String(row[iNote]||"").split(/\s*\/\s*|\n/).map(s=>s.trim()).filter(Boolean);
+      const links=String(row[iLink]||"").split(/\s+/).map(s=>s.trim()).filter(u=>/^https?:\/\//i.test(u));
+      d.items.push({text:act,notes,links});
+    }
+  }
+  return order.map(k=>map.get(k));
+}
+
+/* ---- little helpers ---- */
+function fmt(d){const dt=new Date(d+"T00:00:00");return isNaN(dt)?null:{day:dt.getDate(),mon:MON[dt.getMonth()],dow:DOW[dt.getDay()],y:dt.getFullYear(),dt};}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function emojiFor(t){
+  t=t.toLowerCase();
+  const m=[["coos","⛪"],["church","⛪"],["arrive","🛬"],["flight","✈️"],["home ","✈️"],["dinner","🍽️"],["eat","🍽️"],
+  ["merlion","🌃"],["marina bay &","🌃"],["garden","🌸"],["botanic","🌸"],["flower","🌸"],["christmas","🎄"],
+  ["sentosa","🏝️"],["oceanarium","🐠"],["beach","🏖️"],["chinatown","🏮"],["little india","🛕"],["kampong","🕌"],["haji","🕌"],
+  ["countdown","🎆"],["new year","🎆"],["kuala lumpur","🇲🇾"],["petronas","🗼"],["batu","🗼"],["merdeka","🛍️"],["petaling","🛍️"],
+  ["zoo","🐘"],["bird","🦜"],["night safari","🌙"],["river wonder","🐼"],["rainforest","🌳"],["mandai","🦁"],["wildlife","🦁"],
+  ["orchard","🛍️"],["shopping","🛍️"],["jewel","💦"],["changi","💦"],["free day","🧭"],["plans","✨"],["→","🚌"],["travel","🚌"]];
+  for(const [k,e] of m) if(t.includes(k)) return e;
+  return "📍";
+}
+function linkLabel(url){
+  try{
+    const h=new URL(url).hostname.replace(/^www\./,"");
+    const map={"klook.com":"Klook","sentosa.com.sg":"Sentosa","singaporeoceanarium.com":"Oceanarium",
+    "chinatownsg.com":"Chinatown Point","visitsingapore.com":"Visit Singapore","google.com":"Google Maps",
+    "sgmytaxi.com":"Car / Taxi to KL","mandai.com":"Mandai"};
+    if(map[h]) return map[h];
+    return h.split(".")[0].replace(/\b\w/g,c=>c.toUpperCase());
+  }catch(e){ return "Open link"; }
+}
+
+/* ---- render ---- */
+function render(days){
+  const good=days.filter(d=>fmt(d.date));
+  if(good.length){
+    const f=fmt(good[0].date), l=fmt(good[good.length-1].date);
+    document.getElementById("hero-dates").textContent =
+      f.day+" "+f.mon+" "+f.y+"  –  "+l.day+" "+l.mon+" "+l.y;
+    document.getElementById("f-days").textContent = good.length;
+  }
+  document.getElementById("days").innerHTML = days.map(day=>{
+    const f=fmt(day.date);
+    const dd = f?f.day:"–", mm=f?f.mon:"", dow=f?f.dow:"";
+    const t=(day.title||"").toLowerCase();
+    let badge=""; if(t.includes("→")||t.includes("travel")) badge=" travel";
+    else if(t.includes("coos")||t.includes("church")) badge=" church";
+    const tag = (day.country||"").toLowerCase()==="malaysia"
+      ? '<span class="tag kl">🇲🇾 Malaysia</span>' : '<span class="tag sg">🇸🇬 Singapore</span>';
+    const items=(day.items||[]).map(it=>{
+      const notes=(it.notes||[]).length?'<ul class="notes">'+it.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'';
+      const links=(it.links||[]).length?'<div class="links">'+it.links.map(u=>
+        '<a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(linkLabel(u))+EXT+'</a>').join('')+'</div>':'';
+      return '<div class="item"><div class="t"><span class="em">'+emojiFor(it.text)+'</span>'+esc(it.text)+'</div>'+notes+links+'</div>';
+    }).join('');
+    const logi=day.transport?'<div class="logi"><span>🚍</span><div>'+esc(day.transport)+'</div></div>':'';
+    const stay=day.stay?'<div class="stay"><span>🏨</span><div><b>Stay:</b> '+esc(day.stay)+'</div></div>':'';
+    const em = emojiFor(day.title||"");
+    return '<div class="day"><div class="day-head">'
+      +'<div class="badge'+badge+'"><span class="d">'+dd+'</span><span class="m">'+mm+'</span></div>'
+      +'<div class="meta"><div class="dow">'+dow+'</div><h2>'+em+' '+esc(day.title||"")+'</h2>'+tag+'</div>'
+      +'</div><div class="day-body">'+items+'</div>'+logi+stay+'</div>';
+  }).join('');
+}
+
+function setStatus(mode){
+  const dot=document.getElementById("dot"), txt=document.getElementById("status-txt");
+  const now=new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  if(mode==="live"){ dot.className="dot live"; txt.textContent="Live from the trip sheet · updated "+now; }
+  else{ dot.className="dot offline"; txt.textContent="Showing saved copy (couldn't reach the sheet)"; }
+  document.getElementById("updated").innerHTML =
+    (mode==="live"?"Live from a Google Sheet":"Saved copy")+" · <a href='"+SHEET_EDIT_URL+"' target='_blank' rel='noopener'>open the trip sheet</a>";
+}
+
+async function load(){
+  try{
+    const res=await fetch(SHEET_CSV_URL+"&_cb="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const txt=await res.text();
+    const days=toDays(parseCSV(txt));
+    if(!days.length) throw new Error("empty");
+    render(days); setStatus("live");
+  }catch(e){
+    render(toDays(FALLBACK)); setStatus("offline");
+  }
+}
+load();
+</script>
+</body>
+</html>
